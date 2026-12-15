@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ALLTOOLS — Useful little tools for everyday work. 일상에 필요한 작은 도구들을 한곳에서.">
+<meta name="theme-color" content="#10121b">
+<title>ALLTOOLS — 작은 도구들의 큰 모음</title>
+<style>
+:root{--bg:#0c0e16;--panel:#141824;--panel2:#1a2030;--line:#293044;--text:#f4f6fb;--muted:#9ba5ba;--accent:#9a8cff;--accent2:#69d7cf;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#29234d 0,transparent 38%),radial-gradient(ellipse at 90% 0,#163a42 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-weight:900;letter-spacing:.12em;font-size:19px}.logo span{color:var(--accent)}
+.navright{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:999px;padding:9px 14px;font-size:13px}
+.hero{padding:76px 0 44px;text-align:center}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 15px}.gradient{background:linear-gradient(100deg,#b5aaff,#70ded3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);font-size:16px;line-height:1.7;max-width:580px;margin:0 auto 28px}
+.searchbox{max-width:650px;margin:0 auto;position:relative}.searchbox input{width:100%;padding:18px 54px 18px 20px;border-radius:16px;border:1px solid #ffffff1b;background:#151a28;color:var(--text);outline:none;box-shadow:var(--shadow);font-size:15px}.searchbox input:focus{border-color:var(--accent)}.searchicon{position:absolute;right:19px;top:15px;color:var(--muted);font-size:20px}
+.quick{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.quick button{border:1px solid #ffffff18;background:#ffffff08;color:#c7cede;border-radius:999px;padding:7px 12px;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 18px}.sectionhead h2{font-size:22px;letter-spacing:-.03em;margin:0}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 18px}.filter{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 14px;font-size:13px}.filter.active{background:#9a8cff20;border-color:#9a8cff77;color:#d9d3ff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:70px}
+.card{min-height:164px;padding:18px;border:1px solid #ffffff12;background:linear-gradient(145deg,#171d2b,#121622);border-radius:18px;text-align:left;color:var(--text);transition:.2s;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 25px #0002}
+.card:hover{transform:translateY(-4px);border-color:#9a8cff88;background:linear-gradient(145deg,#20243a,#151b2a)}
+.icon{width:38px;height:38px;border-radius:12px;background:#9a8cff1c;display:grid;place-items:center;font-size:19px;margin-bottom:15px}
+.card strong{font-size:15px;margin-bottom:6px}.card small{color:var(--muted);font-size:12px;line-height:1.5}.tag{margin-top:auto;padding-top:12px;color:#8fdbd4;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.modalback{position:fixed;inset:0;background:#05060bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalback.show{display:flex}
+.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#171d2b;border:1px solid #ffffff20;border-radius:22px;box-shadow:var(--shadow);padding:24px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{font-size:21px;margin:0}.close{border:0;background:#ffffff10;color:var(--text);width:34px;height:34px;border-radius:10px;font-size:20px}
+.field{display:block;margin:14px 0}.field span{display:block;color:#c0c8d8;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px 13px;background:#0e1320;border:1px solid #30394e;border-radius:11px;color:var(--text);outline:none}.field textarea{min-height:100px;resize:vertical}
+.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:11px 16px;font-weight:700}.primary{background:linear-gradient(100deg,#9a8cff,#68d7cf);color:#10121b}.secondary{background:#ffffff12;color:var(--text);border:1px solid #ffffff18}
+.result{margin-top:18px;padding:16px;border-radius:13px;background:#0d1320;border:1px solid #ffffff15;min-height:50px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#e9eaff}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e8e5ff;color:#141322;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:20}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.wrap{padding:0 16px}nav{height:64px}.hero{padding:58px 0 30px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:14px;min-height:158px}.sectionhead{align-items:start;flex-direction:column;gap:5px}.subtitle{font-size:14px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">ALL<span>TOOLS</span></div><div class="navright"><button class="pill" id="langBtn">EN</button><span class="pill" id="count">20 TOOLS</span></div></nav>
+<header class="hero">
+<div class="eyebrow" id="eyebrow">A LITTLE TOOL FOR EVERYTHING</div>
+<h1 id="headline">필요한 도구를<br><span class="gradient">한곳에서.</span></h1>
+<p class="subtitle" id="subhead">작지만 유용한 도구들을 한곳에 모았습니다.<br>검색하고, 선택하고, 바로 사용하세요.</p>
+<div class="searchbox"><input id="search" type="search" placeholder="어떤 도구가 필요하세요? / Search tools..." autocomplete="off"><span class="searchicon">⌕</span></div>
+<div class="quick" id="quick"></div>
+</header>
+<main>
+<div class="sectionhead"><div><h2 id="sectionTitle">모든 도구</h2><p id="sectionSub">필요한 기능을 선택해 바로 시작하세요.</p></div></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer><span>© 2026 ALLTOOLS. Made for everyday moments.</span><span id="footnote">도구는 브라우저에서 실행됩니다. 입력한 내용은 서버로 전송되지 않습니다.</span></footer>
+</div>
+<div class="modalback" id="modalback"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h3 id="modalTitle">Tool</h3><button class="close" id="close">×</button></div><div id="toolForm"></div><div class="actions"><button class="primary" id="run">실행하기</button><button class="secondary" id="copy">결과 복사</button></div><div class="result" id="result" aria-live="polite">결과가 여기에 표시됩니다.</div></section></div>
+<div class="toast" id="toast">복사했어요!</div>
+<script>
+const tools=[
+['picker','🎯','랜덤 선택기','Random picker','여러 선택지 중 하나를 공정하게 골라요.','Choose one item from a list.','생활','life'],
+['name','✦','이름 생성기','Name generator','브랜드·닉네임·캐릭터 이름 아이디어.','Ideas for brands, nicknames and characters.','창작','create'],
+['prompt','✎','글쓰기 소재 생성기','Writing prompt','이야기를 시작할 새로운 발상을 얻어요.','Get a fresh idea to start a story.','창작','create'],
+['palette','◈','색상 팔레트','Color palette','조화로운 색상 조합을 무작위 생성해요.','Generate a harmonious color palette.','디자인','design'],
+['dday','▦','D-Day 계산기','D-Day calculator','중요한 날짜까지 남은 날을 계산해요.','Count days until an important date.','시간','time'],
+['chars','Aa','글자 수 세기','Character counter','공백 포함·제외 글자 수를 확인해요.','Count characters with or without spaces.','텍스트','text'],
+['password','⌑','비밀번호 생성기','Password generator','브라우저에서 무작위 비밀번호를 만들어요.','Generate a random password in your browser.','보안','security'],
+['units','⇄','단위 변환기','Unit converter','길이·무게·온도 단위를 변환해요.','Convert length, weight and temperature.','계산','calc'],
+['timer','◷','집중 타이머','Focus timer','집중과 휴식 시간을 설정해요.','Set a focus or break timer.','시간','time'],
+['number','⚄','랜덤 숫자 생성기','Random number','원하는 범위의 숫자를 추첨해요.','Pick a number within a range.','생활','life'],
+['percent','％','퍼센트 계산기','Percentage calculator','비율과 증감 값을 빠르게 계산해요.','Calculate percentages and changes.','계산','calc'],
+['tip','₩','금액 나누기','Bill splitter','인원수에 맞춰 금액을 나눠요.','Split a bill between people.','계산','calc'],
+['age','♧','나이 계산기','Age calculator','생년월일 기준 만 나이를 계산해요.','Calculate age from a birth date.','시간','time'],
+['dategap','↔','날짜 간격 계산기','Date difference','두 날짜 사이의 기간을 계산해요.','Find the time between two dates.','시간','time'],
+['words','¶','단어 수 세기','Word counter','문장 속 단어와 문장 수를 세어요.','Count words and sentences in text.','텍스트','text'],
+['case','Aa','대소문자 변환','Case converter','영문 텍스트의 대소문자를 바꿔요.','Change English text case.','텍스트','text'],
+['dedupe','☷','중복 문장 제거','Remove duplicates','목록에서 중복된 줄을 정리해요.','Remove duplicate lines from a list.','텍스트','text'],
+['shuffle','⤨','목록 섞기','List shuffler','목록의 순서를 무작위로 섞어요.','Shuffle the order of a list.','생활','life'],
+['coin','◉','동전 던지기','Coin flip','앞면 또는 뒷면을 무작위로 골라요.','Flip a virtual coin.','생활','life'],
+['dice','⚅','주사위 굴리기','Dice roller','주사위를 원하는 개수만큼 굴려요.','Roll one or more dice.','생활','life']
+];
+const cats=['전체','생활','창작','디자인','시간','텍스트','계산','보안'];
+let lang='ko',cat='전체',active=null,interval=null,remaining=0;
+const $=id=>document.getElementById(id);
+const isEN=()=>lang==='en';
+function title(t){return isEN()?t[3]:t[2]} function desc(t){return isEN()?t[5]:t[4]}
+function render(){
+ $('count').textContent='20 TOOLS';
+ $('filters').innerHTML=cats.map(c=>`<button class="filter ${cat===c?'active':''}" data-cat="${c}">${isEN()?({전체:'All',생활:'Life',창작:'Create',디자인:'Design',시간:'Time',텍스트:'Text',계산:'Math',보안:'Security'}[c]):c}</button>`).join('');
+ $('grid').innerHTML='';
+ const q=$('search').value.toLowerCase().trim();
+ const found=tools.filter(t=>(cat==='전체'||t[6]===cat)&&(!q||[t[2],t[3],t[4],t[5]].join(' ').toLowerCase().includes(q)));
+ if(!found.length){$('grid').innerHTML=`<div class="empty">${isEN()?'No matching tools. Try another search.':'검색 결과가 없어요. 다른 단어로 검색해 보세요.'}</div>`;return}
+ found.forEach(t=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<span class="icon">${t[1]}</span><strong>${title(t)}</strong><small>${desc(t)}</small><span class="tag">${isEN()?({생활:'LIFE',창작:'CREATE',디자인:'DESIGN',시간:'TIME',텍스트:'TEXT',계산:'MATH',보안:'SECURITY'}[t[6]]):t[6]}</span>`;b.onclick=()=>openTool(t[0]);$('grid').appendChild(b)});
+}
+function setLanguage(){
+ $('langBtn').textContent=isEN()?'한국어':'EN';
+ $('eyebrow').textContent=isEN()?'A LITTLE TOOL FOR EVERYTHING':'A LITTLE TOOL FOR EVERYTHING';
+ $('headline').innerHTML=isEN()?'Useful tools,<br><span class="gradient">all in one place.</span>':'필요한 도구를<br><span class="gradient">한곳에서.</span>';
+ $('subhead').innerHTML=isEN()?'A collection of small, useful tools.<br>Find one and get things done.':'작지만 유용한 도구들을 한곳에 모았습니다.<br>검색하고, 선택하고, 바로 사용하세요.';
+ $('search').placeholder=isEN()?'What do you need? / 도구 검색...':'어떤 도구가 필요하세요? / Search tools...';
+ $('sectionTitle').textContent=isEN()?'All tools':'모든 도구';
+ $('sectionSub').textContent=isEN()?'Pick a tool and get started.':'필요한 기능을 선택해 바로 시작하세요.';
+ $('footnote').textContent=isEN()?'Tools run in your browser. Your input is not sent to a server.':'도구는 브라우저에서 실행됩니다. 입력한 내용은 서버로 전송되지 않습니다.';
+ $('quick').innerHTML=(isEN()?['Random picker','Writing prompt','D-Day','Password']:['랜덤 선택기','글쓰기 소재','D-Day','비밀번호']).map((v,i)=>`<button data-quick="${['picker','prompt','dday','password'][i]}">${v}</button>`).join('');
+ render();
+}
+$('langBtn').onclick=()=>{lang=isEN()?'ko':'en';setLanguage();if(active)openTool(active)};
+$('search').addEventListener('input',render);
+$('filters').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render()}};
+$('quick').onclick=e=>{if(e.target.dataset.quick)openTool(e.target.dataset.quick)};
+function field(label,id,placeholder='',type='text',value=''){return `<label class="field"><span>${label}</span><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}"></label>`}
+function area(label,id,placeholder=''){return `<label class="field"><span>${label}</span><textarea id="${id}" placeholder="${placeholder}"></textarea></label>`}
+function openTool(id){
+ active=id;const t=tools.find(x=>x[0]===id);$('modalTitle').textContent=title(t);$('result').textContent=isEN()?'Your result will appear here.':'결과가 여기에 표시됩니다.';
+ const en=isEN(),L=(ko,eng)=>en?eng:ko;let f='';
+ switch(id){
+ case'picker':f=area(L('선택지를 한 줄에 하나씩 입력','Enter one choice per line'),'items',L('피자\n초밥\n파스타','Pizza\nSushi\nPasta'));break;
+ case'name':f=field(L('이름의 종류','Name type'),'kind',L('예: 브랜드, 카페, 캐릭터','e.g. brand, cafe, character'));break;
+ case'prompt':f=`<label class="field"><span>${L('장르','Genre')}</span><select id="genre"><option>${L('무작위','Random')}</option><option>${L('드라마','Drama')}</option><option>${L('미스터리','Mystery')}</option><option>${L('판타지','Fantasy')}</option><option>${L('SF','Sci-fi')}</option><option>${L('로맨스','Romance')}</option></select></label>`;break;
+ case'palette':f=field(L('색상 개수 (3~8)','Number of colors (3–8)'),'count','5','number','5');break;
+ case'dday':f=field(L('목표 날짜','Target date'),'date','','date');break;
+ case'chars':case'words':f=area(L('텍스트 입력','Enter text'),'text',L('여기에 붙여넣으세요.','Paste your text here.'));break;
+ case'password':f=field(L('문자 수 (8~64)','Length (8–64)'),'len','16','number','16')+`<label class="field"><span>${L('문자 구성','Character types')}</span><select id="charset"><option value="all">${L('대문자 + 소문자 + 숫자 + 기호','Uppercase + lowercase + numbers + symbols')}</option><option value="alnum">${L('대문자 + 소문자 + 숫자','Letters + numbers')}</option></select></label>`;break;
+ case'units':f=`<label class="field"><span>${L('변환 종류','Conversion')}</span><select id="unit"><option value="kmmi">km → mi</option><option value="mft">m → ft</option><option value="kg lb">kg → lb</option><option value="c f">°C → °F</option><option value="f c">°F → °C</option></select></label>`+field(L('값','Value'),'value','100','number','');break;
+ case'timer':f=field(L('시간 (분)','Minutes'),'minutes','25','number','25');break;
+ case'number':f=field(L('최솟값','Minimum'),'min','1','number','1')+field(L('최댓값','Maximum'),'max','100','number','100');break;
+ case'percent':f=field(L('기준값','Base value'),'base','200','number','200')+field(L('퍼센트 (%)','Percentage'),'pct','15','number','15');break;
+ case'tip':f=field(L('전체 금액','Total amount'),'total','50000','number','50000')+field(L('인원수','People'),'people','3','number','3');break;
+ case'age':f=field(L('생년월일','Date of birth'),'birth','','date');break;
+ case'dategap':f=field(L('시작 날짜','Start date'),'start','','date')+field(L('종료 날짜','End date'),'end','','date');break;
+ case'case':f=area(L('영문 텍스트','English text'),'text','hello world');break;
+ case'dedupe':case'shuffle':f=area(L('목록을 한 줄에 하나씩 입력','Enter one item per line'),'items','apple\nbanana\napple');break;
+ case'coin':f=field(L('던질 횟수','Number of flips'),'times','1','number','1');break;
+ case'dice':f=field(L('주사위 개수 (1~20)','Number of dice (1–20)'),'times','2','number','2');break;
+ }
+ $('toolForm').innerHTML=f;$('run').textContent=L('실행하기','Run tool');$('copy').textContent=L('결과 복사','Copy result');$('modalback').classList.add('show');
+}
+function val(id){return $(id)?.value??''}function num(id){return Number(val(id))}
+function run(){
+ const L=(ko,en)=>isEN()?en:ko;let out='';
+ const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ try{switch(active){
+ case'picker':{let a=val('items').split('\n').map(x=>x.trim()).filter(Boolean);if(!a.length)throw Error(L('선택지를 입력하세요.','Enter at least one choice.'));out='🎯 '+rnd(a);break}
+ case'name':{let kind=val('kind').trim();let a=['Luma','Novera','Morrow','Velune','Orbito','Mellow','Aster','Novelle','Monoverse','Blue Hour','Little Orbit','Dayframe'];out=(kind?kind+' · ':'')+rnd(a);break}
+ case'prompt':{let g=val('genre'),a=[L('오래된 극장에서 매일 같은 좌석에 앉는 사람이 있다. 어느 날 그가 남긴 쪽지가 발견된다.','Someone sits in the same seat at an old cinema every day. One day, a note they left is found.'),L('모두가 잊은 마을의 이름을 한 아이만 기억한다.','Only one child remembers the name of a town everyone else has forgotten.'),L('미래에서 온 편지가 매주 같은 요일에 도착한다.','A letter from the future arrives on the same day every week.'),L('한 사진 속 인물의 표정이 찍을 때마다 달라진다.','A person in a photograph changes expression every time it is viewed.'),L('주인공은 자신이 꾸는 꿈을 다른 사람도 꾸고 있다는 사실을 알게 된다.','The protagonist discovers that someone else is having the same dreams.')];out=(g==='무작위'||g==='Random'?'':g+' · ')+rnd(a);break}
+ case'palette':{let n=Math.max(3,Math.min(8,num('count')||5));let a=Array.from({length:n},()=> '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'));out=a.join('   ');break}
+ case'dday':{if(!val('date'))throw Error(L('날짜를 선택하세요.','Choose a date.'));let d=new Date(val('date')+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);let diff=Math.round((d-today)/86400000);out=diff===0?L('오늘이 목표 날짜입니다!','That date is today!'):diff>0?L(`목표일까지 ${diff}일 남았습니다.` ,`${diff} days remaining.`):L(`목표 날짜로부터 ${Math.abs(diff)}일 지났습니다.`,`${Math.abs(diff)} days have passed since that date.`);break}
+ case'chars':{let s=val('text');out=L(`공백 포함: ${s.length}자\n공백 제외: ${s.replace(/\\s/g,'').length}자`,`With spaces: ${s.length}\nWithout spaces: ${s.replace(/\\s/g,'').length}`);break}
+ case'words':{let s=val('text').trim();let words=s?s.split(/\\s+/).length:0;let sentences=s?(s.match(/[.!?。！？]+/g)||[]).length:0;out=L(`단어: ${words}개\n문장: ${sentences}개\n글자: ${s.length}자`,`Words: ${words}\nSentences: ${sentences}\nCharacters: ${s.length}`);break}
+ case'password':{let n=Math.max(8,Math.min(64,num('len')||16)),chars=val('charset')==='alnum'?'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789':'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';let a=new Uint32Array(n);crypto.getRandomValues(a);out=Array.from(a,x=>chars[x%chars.length]).join('');break}
+ case'units':{let x=num('value'),u=val('unit'),r={'kmmi':x*.621371,'mft':x*3.28084,'kg lb':x*2.20462,'c f':x*9/5+32,'f c':(x-32)*5/9}[u];out=Number.isFinite(r)?`${r.toLocaleString(undefined,{maximumFractionDigits:4})}`:L('숫자를 입력하세요.','Enter a number.');break}
+ case'timer':{let m=Math.max(1,Math.min(180,num('minutes')||25));remaining=m*60;if(interval)clearInterval(interval);const show=()=>{$('result').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`};show();interval=setInterval(()=>{remaining--;show();if(remaining<=0){clearInterval(interval);interval=null;$('result').textContent=L('시간이 끝났습니다!','Time is up!');}},1000);out=L('타이머를 시작했습니다. 창을 열어두세요.','Timer started. Keep this tab open.');break}
+ case'number':{let a=num('min'),b=num('max');if(!Number.isInteger(a)||!Number.isInteger(b)||a>b)throw Error(L('정수 범위를 올바르게 입력하세요.','Enter a valid integer range.'));out=String(Math.floor(Math.random()*(b-a+1))+a);break}
+ case'percent':{let a=num('base'),p=num('pct');out=L(`${a}의 ${p}% = ${(a*p/100).toLocaleString()}`,`${p}% of ${a} = ${(a*p/100).toLocaleString()}`);break}
+ case'tip':{let a=num('total'),p=Math.floor(num('people'));if(a<0||p<1)throw Error(L('금액과 인원수를 확인하세요.','Check the amount and number of people.'));out=L(`1인당 ${Math.ceil(a/p).toLocaleString()}원 (총 ${a.toLocaleString()}원 ÷ ${p}명)`,`Per person: ${Math.ceil(a/p).toLocaleString()} (${a.toLocaleString()} ÷ ${p})`);break}
+ case'age':{let d=new Date(val('birth')+'T00:00:00');if(!val('birth')||d>new Date())throw Error(L('생년월일을 확인하세요.','Check the date of birth.'));let n=new Date(),a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;out=L(`만 ${a}세`,`Age: ${a}`);break}
+ case'dategap':{let a=new Date(val('start')+'T00:00:00'),b=new Date(val('end')+'T00:00:00');if(!val('start')||!val('end'))throw Error(L('두 날짜를 모두 선택하세요.','Choose both dates.'));out=L(`${Math.abs(Math.round((b-a)/86400000))}일 차이`,`Difference: ${Math.abs(Math.round((b-a)/86400000))} days`);break}
+ case'case':{let s=val('text');out=L(`대문자: ${s.toUpperCase()}\n소문자: ${s.toLowerCase()}\n첫 글자 대문자: ${s.replace(/\\b\\w/g,c=>c.toUpperCase())}`,`UPPERCASE: ${s.toUpperCase()}\nlowercase: ${s.toLowerCase()}\nTitle Case: ${s.replace(/\\b\\w/g,c=>c.toUpperCase())}`);break}
+ case'dedupe':{let a=val('items').split('\n'),seen=new Set();out=a.filter(x=>{let k=x.trim();if(!k||seen.has(k))return false;seen.add(k);return true}).join('\n');break}
+ case'shuffle':{let a=val('items').split('\n').filter(x=>x.trim());for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}out=a.join('\n');break}
+ case'coin':{let n=Math.max(1,Math.min(100,num('times')||1)),h=0;for(let i=0;i<n;i++)if(Math.random()<.5)h++;out=L(`${n}회 결과\n앞면 ${h}회 · 뒷면 ${n-h}회`,`${n} flips\nHeads ${h} · Tails ${n-h}`);break}
+ case'dice':{let n=Math.max(1,Math.min(20,num('times')||1)),a=Array.from({length:n},()=>Math.floor(Math.random()*6)+1);out=L(`결과: ${a.join(', ')}\n합계: ${a.reduce((x,y)=>x+y,0)}`,`Rolls: ${a.join(', ')}\nTotal: ${a.reduce((x,y)=>x+y,0)}`);break}
+ }}catch(e){out=e.message||String(e)}
+ $('result').textContent=out;
+}
+$('run').onclick=run;$('close').onclick=()=>{$('modalback').classList.remove('show');if(interval){clearInterval(interval);interval=null}};
+$('modalback').onclick=e=>{if(e.target===$('modalback')){$('modalback').classList.remove('show');if(interval){clearInterval(interval);interval=null}}};
+$('copy').onclick=async()=>{const s=$('result').textContent;if(!s)return;try{await navigator.clipboard.writeText(s);$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1500)}catch(e){$('toast').textContent=isEN()?'Select and copy the result manually.':'결과를 직접 선택해 복사해 주세요.';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modalback').classList.remove('show')});
+setLanguage();
+</script>
+</body>
+</html>
